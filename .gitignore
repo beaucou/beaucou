@@ -1,0 +1,16 @@
+# 입점 신청용 사업 문서 — 공개 저장소에 포함 금지
+제품소개서.pdf
+*.pdf
+
+# 작업 메모 — 비공개 유지
+notes/
+
+# 임시 파일
+_tmp_*
+_cache_*
+
+# 시스템/IDE 노이즈
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

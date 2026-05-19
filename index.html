@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>beaucou | 나를 가꾸는 일이 지구를 가꾸는 일이 되도록</title>
+  <meta name="description" content="생태계 교란 식물 환삼덩굴을 업사이클링한 제로웨이스트 뷰티 브랜드, 보꾸." />
+  <style>
+    @import url('https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css');
+
+    :root {
+      --cream: #fbf7ec;
+      --paper: #f3eedf;
+      --ink: #2b3a23;
+      --ink-soft: #5a6a4f;
+      --leaf: #7ba05b;
+      --leaf-deep: #4f6b3a;
+      --cleanse: #f0d985;
+      --shampoo: #b4d49a;
+      --glass: rgba(255, 255, 255, 0.62);
+      --glass-strong: rgba(255, 255, 255, 0.82);
+      --line: rgba(80, 90, 60, 0.18);
+      --shadow: 0 24px 60px rgba(40, 50, 30, 0.10);
+      --shadow-soft: 0 12px 30px rgba(40, 50, 30, 0.07);
+      --serif: Georgia, 'Times New Roman', Times, serif;
+      --body: 'MaruBuri', 'Maru Buri', 'Apple SD Gothic Neo', 'Noto Sans KR', serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.5), transparent 40%),
+        linear-gradient(180deg, rgba(251, 247, 236, 0), rgba(243, 238, 223, 0.18));
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site {
+      position: relative;
+      min-height: 100vh;
+      isolation: isolate;
+    }
+
+    .background-stack {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .bg-primary,
+    .bg-secondary {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background-position: center;
+      background-size: cover;
+      will-change: transform;
+    }
+
+    .bg-primary {
+      top: -12vh;
+      height: 138vh;
+      background-image:
+        linear-gradient(180deg, rgba(251, 247, 236, 0.55), rgba(251, 247, 236, 0.82)),
+        url('images/bg-main.jpg'),
+        linear-gradient(180deg, #efe9d6, #e7e1cb);
+      filter: saturate(1.02);
+      transform: translate3d(0, var(--bg-y, 0px), 0);
+    }
+
+    .bg-secondary {
+      top: 104vh;
+      min-height: calc(100% - 76vh);
+      background-image:
+        linear-gradient(180deg, rgba(243, 238, 223, 0.72), rgba(251, 247, 236, 0.55) 38%, rgba(243, 238, 223, 0.86)),
+        url('images/bg-main.jpg'),
+        linear-gradient(180deg, #f3eedf, #ece6d2);
+      opacity: 0.92;
+    }
+
+    .bg-secondary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 28%, rgba(123, 160, 91, 0.16), transparent 32%),
+        radial-gradient(circle at 88% 14%, rgba(240, 217, 133, 0.18), transparent 32%),
+        linear-gradient(180deg, rgba(255, 253, 245, 0.25), rgba(243, 238, 223, 0.55));
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 24px;
+    }
+
+    .hero-inner {
+      width: min(100%, 1120px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(96px, 12vh, 140px);
+      transform: translateY(2vh);
+    }
+
+    .logo-mark {
+      font-family: var(--serif);
+      font-size: clamp(118px, 21vw, 290px);
+      line-height: 0.86;
+      letter-spacing: -0.058em;
+      font-weight: 400;
+      margin: 0;
+      text-align: center;
+      color: var(--ink);
+      text-shadow: 0 14px 40px rgba(40, 50, 30, 0.08);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px) saturate(1.16);
+      -webkit-backdrop-filter: blur(18px) saturate(1.16);
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 30px;
+      border-radius: 999px;
+      font-family: var(--body);
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      border: 1px solid var(--line);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-3px) scale(1.025); }
+
+    .btn-buy {
+      background: var(--leaf-deep);
+      color: #fffdf3;
+      border-color: var(--leaf-deep);
+      box-shadow: 0 12px 28px rgba(79, 107, 58, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      font-weight: 700;
+    }
+
+    .btn-buy:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 18px 40px rgba(43, 58, 35, 0.28);
+    }
+
+    .btn-sub {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .btn-sub:hover {
+      background: #fff;
+      border-color: var(--leaf);
+      color: var(--leaf-deep);
+    }
+
+    main {
+      position: relative;
+      padding: 6vh 20px 12vh;
+      letter-spacing: 0.004em;
+    }
+
+    .section {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 8vh 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(280px, 0.72fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .glass-card {
+      --mx: 50%;
+      --my: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
+      --card-scale: 1;
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: clamp(28px, 5vw, 64px);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.48) 50%, rgba(255, 255, 255, 0.66)),
+        var(--glass);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(24px) saturate(1.2);
+      -webkit-backdrop-filter: blur(24px) saturate(1.2);
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0) scale(var(--card-scale));
+      transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease, background 170ms ease;
+      will-change: transform;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: -18%;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.2) 22%, transparent 58%),
+        radial-gradient(520px circle at calc(var(--mx) - 18%) calc(var(--my) + 12%), rgba(123, 160, 91, 0.18), transparent 58%),
+        radial-gradient(480px circle at calc(var(--mx) + 18%) calc(var(--my) - 8%), rgba(240, 217, 133, 0.16), transparent 56%);
+      opacity: 0;
+      filter: blur(20px);
+      transition: opacity 160ms ease;
+    }
+
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 22%, transparent 76%, rgba(255, 255, 255, 0.2)),
+        radial-gradient(800px circle at 50% -16%, rgba(255, 255, 255, 0.42), transparent 45%);
+      opacity: 0.55;
+    }
+
+    .glass-card:hover {
+      --card-scale: 1.012;
+      --lift: -3px;
+      border-color: rgba(123, 160, 91, 0.42);
+      box-shadow: 0 30px 70px rgba(40, 50, 30, 0.13), 0 0 38px rgba(123, 160, 91, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .glass-card:hover::before { opacity: 0.9; }
+
+    .glass-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-card {
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .brand-small {
+      font-family: var(--serif);
+      font-size: clamp(48px, 8vw, 104px);
+      letter-spacing: -0.058em;
+      margin: 0 0 16px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .tagline {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.2vw, 60px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 400;
+      margin: 0 0 28px;
+      color: var(--leaf-deep);
+    }
+
+    .lead {
+      max-width: 720px;
+      font-size: clamp(17px, 1.85vw, 24px);
+      line-height: 1.85;
+      letter-spacing: -0.012em;
+      margin: 0;
+      color: var(--ink);
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+
+    /* --- 인터랙티브 잎 + 거품 (UFO+apple+jam 대체) --- */
+    .leaf-corner {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      width: min(48vw, 430px);
+      aspect-ratio: 1;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .leaf-corner .leaf-button {
+      position: absolute;
+      top: 0;
+      right: 28px;
+      width: 230px;
+      height: 156px;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: rotate(-8deg);
+      transition: transform 150ms ease;
+    }
+
+    .leaf-corner .leaf-button:hover { transform: rotate(-8deg) scale(1.06); }
+    .leaf-corner .leaf-button:active { transform: rotate(-8deg) scale(0.95); }
+
+    .leaf-corner .leaf {
+      width: 230px;
+      display: block;
+      filter: drop-shadow(0 14px 22px rgba(40, 50, 30, 0.18));
+    }
+
+    /* 잎 일러스트가 없을 때 — SVG 폴백 (CSS만으로 잎 모양) */
+    .leaf-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 60% 40% 60% 40% / 70% 50% 50% 30%;
+      background: linear-gradient(135deg, #9bc785 0%, #7ba05b 55%, #4f6b3a 100%);
+      box-shadow: inset 8px -8px 18px rgba(79, 107, 58, 0.35), inset -6px 8px 18px rgba(255, 255, 255, 0.25);
+      transform: rotate(-12deg);
+      position: relative;
+    }
+
+    .leaf-fallback::before {
+      content: '';
+      position: absolute;
+      inset: 14% 18% 18% 16%;
+      border-left: 2px solid rgba(255, 255, 255, 0.42);
+      border-radius: 60% 40% 60% 40% / 70% 50% 50% 30%;
+      transform: rotate(8deg);
+    }
+
+    .leaf-corner .beam {
+      position: absolute;
+      top: 140px;
+      right: 30px;
+      width: 206px;
+      height: 304px;
+      background: linear-gradient(180deg, rgba(123, 160, 91, var(--beam, 0.10)), rgba(180, 212, 154, 0.04), transparent 86%);
+      clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+      filter: blur(8px);
+      opacity: calc(var(--beam, 0.10) * 3);
+      transform-origin: top center;
+    }
+
+    .leaf-corner .seed {
+      position: absolute;
+      right: 66px;
+      top: 334px;
+      width: 118px;
+      height: 118px;
+      transform: translate3d(0, var(--seed-y, 0px), 0) rotate(var(--seed-r, 0deg)) scale(var(--seed-s, 1));
+      opacity: var(--seed-o, 1);
+      filter: drop-shadow(0 8px 16px rgba(123, 160, 91, 0.28));
+      transition: opacity 120ms ease;
+    }
+
+    /* seed 폴백 — 작은 잎/씨앗 모양 (CSS만으로) */
+    .seed-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 30% 30%, #c9e0a8, #7ba05b 70%);
+      transform: rotate(-22deg);
+      box-shadow: inset 4px -4px 10px rgba(79, 107, 58, 0.3);
+    }
+
+    .bubble-drop {
+      position: absolute;
+      right: 62px;
+      top: 194px;
+      width: 164px;
+      height: 164px;
+      opacity: 0;
+      transform: translate3d(0, -18px, 0) rotate(0deg) scale(0.82);
+      filter: drop-shadow(0 10px 16px rgba(40, 50, 30, 0.16));
+      pointer-events: none;
+    }
+
+    .bubble-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 22%, rgba(220, 235, 200, 0.35) 50%, rgba(180, 212, 154, 0.6) 100%);
+      box-shadow: inset -8px -8px 18px rgba(123, 160, 91, 0.25), 0 6px 18px rgba(123, 160, 91, 0.2);
+    }
+
+    .leaf-corner.is-dropping .bubble-drop {
+      animation: bubbleFall 720ms cubic-bezier(.18,.88,.32,1.05) forwards;
+    }
+
+    .leaf-corner.is-dropping .seed {
+      opacity: 0;
+      transform: translate3d(28px, -286px, 0) rotate(165deg) scale(0.12);
+    }
+
+    @keyframes bubbleFall {
+      0% { opacity: 0; transform: translate3d(26px, -64px, 0) rotate(-20deg) scale(0.62); }
+      18% { opacity: 1; }
+      72% { opacity: 1; transform: translate3d(10px, 232px, 0) rotate(20deg) scale(1.12); }
+      100% { opacity: 1; transform: translate3d(10px, 232px, 0) rotate(20deg) scale(1.12); }
+    }
+
+    .info-stack { display: grid; gap: 22px; }
+
+    .info-card {
+      min-height: 249px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(30px, 4.6vw, 54px);
+    }
+
+    .info-card h3 {
+      font-family: var(--body);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-size: clamp(34px, 3.6vw, 54px);
+      line-height: 1.08;
+      margin: 0 0 22px;
+      color: var(--ink);
+    }
+
+    .info-stack .info-card:nth-child(2) h3 {
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height: 1.28;
+      word-break: keep-all;
+    }
+
+    .info-card p {
+      font-size: clamp(16px, 1.5vw, 20px);
+      line-height: 1.85;
+      letter-spacing: -0.004em;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 560px;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+
+    .eyebrow {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--leaf-deep);
+      opacity: 0.78;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    h2, h3, p { margin-top: 0; }
+
+    .choose-section { padding-top: 12vh; }
+
+    .choose-title {
+      width: min(90vw, 1120px);
+      margin: 0 auto;
+      padding: 36px 42px 36px;
+      text-align: center;
+      min-height: 0;
+    }
+
+    .choose-title h2 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 6.6vw, 78px);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .choose-copy {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: clamp(16px, 1.7vw, 20px);
+      line-height: 1.9;
+      letter-spacing: 0.004em;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+
+    .flavor-grid {
+      margin-top: 54px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      overflow: visible;
+    }
+
+    .flavor-card {
+      min-height: 600px;
+      padding: 22px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      clip-path: inset(18% 0 0 0 round 34px);
+      opacity: 0;
+      filter: blur(18px);
+      transform: translateY(86px) scale(0.94);
+      transition: transform 420ms cubic-bezier(.18,.95,.18,1), opacity 420ms ease, filter 420ms ease, clip-path 500ms cubic-bezier(.18,.95,.18,1), box-shadow 160ms ease;
+    }
+
+    .flavor-card.is-visible {
+      clip-path: inset(0 0 0 0 round 34px);
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+
+    .flavor-card:hover {
+      --card-scale: 1.05;
+      --lift: -18px;
+      box-shadow: 0 40px 90px rgba(40, 50, 30, 0.16), 0 14px 38px rgba(123, 160, 91, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .flavor-image {
+      width: 100%;
+      aspect-ratio: 1.04;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.8), transparent 50%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2));
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .flavor-image::after {
+      content: attr(data-file);
+      opacity: 0.55;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px dashed var(--line);
+    }
+
+    .flavor-image.has-image::after { content: none; }
+
+    .flavor-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cleansing .flavor-image { background: linear-gradient(135deg, #fdf2c8 0%, #f0d985 100%); }
+    .shampoo-bar .flavor-image { background: linear-gradient(135deg, #e0efce 0%, #b4d49a 100%); }
+
+    .flavor-meta { padding: 0 12px; }
+
+    .flavor-name {
+      font-family: var(--serif);
+      font-size: clamp(30px, 3.4vw, 48px);
+      letter-spacing: -0.045em;
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .cleansing .flavor-name { color: #c69728; }
+    .shampoo-bar .flavor-name { color: var(--leaf-deep); }
+
+    .flavor-meta h3 {
+      font-family: var(--body);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: clamp(24px, 2.4vw, 34px);
+      line-height: 1.18;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .flavor-meta p {
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.78;
+      color: var(--ink-soft);
+      max-width: 460px;
+      margin: 0 0 22px;
+      word-break: keep-all;
+    }
+
+    .flavor-meta .price {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .flavor-buy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      transition: transform 140ms ease, background 140ms ease;
+    }
+
+    .flavor-buy:hover { transform: translateY(-2px); background: var(--leaf-deep); }
+    .flavor-buy::after { content: '→'; transform: translateY(-1px); }
+
+    /* --- Impact 섹션 --- */
+    .impact-section { padding-top: 4vh; }
+
+    .impact-card {
+      padding: clamp(36px, 5vw, 64px);
+      text-align: center;
+    }
+
+    .impact-eyebrow {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--leaf-deep);
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+
+    .impact-card h2 {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      margin: 0 0 36px;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .impact-stat {
+      padding: 28px 18px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .impact-stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.4vw, 44px);
+      letter-spacing: -0.04em;
+      color: var(--leaf-deep);
+      line-height: 1;
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .impact-stat span {
+      font-size: clamp(13px, 1.2vw, 15px);
+      color: var(--ink-soft);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .impact-foot {
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.85;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+
+    /* --- CTA --- */
+    .cta-section { padding-bottom: 18vh; }
+
+    .cta-card {
+      width: min(1120px, 94vw);
+      margin: 0 auto;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .cta-card h2 {
+      font-family: var(--body);
+      font-size: clamp(40px, 7vw, 84px);
+      line-height: 1.16;
+      letter-spacing: -0.06em;
+      font-weight: 700;
+      margin: 0 0 22px;
+      max-width: 760px;
+      color: var(--ink);
+    }
+
+    .cta-card p {
+      max-width: 660px;
+      margin-bottom: 32px;
+      font-size: clamp(16px, 1.7vw, 22px);
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .floating-leaf {
+      position: absolute;
+      width: 148px;
+      height: 148px;
+      left: auto;
+      right: 8%;
+      top: 10%;
+      opacity: var(--cta-leaf-o, 0.85);
+      transform: translate3d(var(--cta-leaf-x, 0px), var(--cta-leaf-y, 0px), 0) rotate(var(--cta-leaf-r, 8deg));
+      filter: drop-shadow(0 12px 20px rgba(40, 50, 30, 0.18));
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      filter: blur(12px);
+      transition: opacity 460ms ease, transform 460ms cubic-bezier(.18,.95,.18,1), filter 460ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .mobile-sticky {
+      display: none;
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 60;
+      min-height: 54px;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      background: var(--leaf-deep);
+      box-shadow: 0 16px 40px rgba(79, 107, 58, 0.32), 0 6px 18px rgba(40, 50, 30, 0.14);
+      border: 1px solid var(--leaf-deep);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(28px, 5vh, 54px);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-soft);
+      font-family: var(--body);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 4;
+      animation: scrollCueFade 2.8s ease-in-out infinite;
+    }
+
+    .scroll-cue__mouse {
+      width: 28px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 24px rgba(40, 50, 30, 0.06);
+      position: relative;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .scroll-cue__mouse::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 9px;
+      width: 4px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--leaf-deep);
+      transform: translateX(-50%);
+      animation: scrollCueDot 1.65s ease-in-out infinite;
+    }
+
+    .scroll-cue__arrow {
+      width: 10px;
+      height: 10px;
+      border-right: 1px solid var(--leaf-deep);
+      border-bottom: 1px solid var(--leaf-deep);
+      transform: rotate(45deg);
+      animation: scrollCueArrow 1.65s ease-in-out infinite;
+    }
+
+    @keyframes scrollCueDot {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      24% { opacity: 1; }
+      76% { opacity: 0.78; transform: translate(-50%, 13px); }
+      100% { opacity: 0; transform: translate(-50%, 16px); }
+    }
+
+    @keyframes scrollCueArrow {
+      0%, 100% { opacity: 0.38; transform: translateY(0) rotate(45deg); }
+      50% { opacity: 0.84; transform: translateY(5px) rotate(45deg); }
+    }
+
+    @keyframes scrollCueFade {
+      0%, 100% { opacity: 0.56; }
+      50% { opacity: 0.92; }
+    }
+
+    @media (max-width: 900px) {
+      .intro-grid { grid-template-columns: 1fr; }
+      .brand-card { min-height: 520px; }
+      .flavor-grid { grid-template-columns: 1fr; margin-top: 48px; }
+      .flavor-card { min-height: auto; }
+      .flavor-image { aspect-ratio: 1.2; }
+      .impact-stats { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { min-height: 100svh; padding: 0 16px; }
+      .hero-inner { min-height: 100svh; gap: clamp(72px, 14vh, 104px); transform: translateY(2.4vh); }
+      .logo-mark { font-size: clamp(82px, 30vw, 160px); }
+      .hero-actions { width: max-content; max-width: calc(100vw - 28px); padding: 10px; flex-wrap: nowrap; gap: 10px; }
+      .cta-actions { width: 100%; flex-direction: column; }
+      .hero-actions .btn { min-width: 0; width: auto; padding: 0 22px; font-size: 15px; min-height: 48px; flex: 0 0 auto; }
+      .cta-actions .btn { width: 100%; padding: 0 14px; font-size: 15px; min-height: 50px; }
+      main { padding-inline: 14px; }
+      .section { padding: 6vh 0; }
+      .glass-card { border-radius: 28px; padding: 26px; }
+      .brand-card { min-height: 560px; padding-top: 200px; }
+      .leaf-corner { top: 8px; right: 10px; width: 320px; }
+      .leaf-corner .leaf-button { width: 168px; right: 22px; }
+      .leaf-corner .leaf { width: 168px; }
+      .leaf-corner .beam { top: 108px; right: 24px; width: 152px; height: 236px; }
+      .leaf-corner .seed { width: 84px; height: 84px; right: 42px; top: 256px; }
+      .bubble-drop { width: 108px; height: 108px; right: 34px; top: 150px; }
+      .choose-title { padding: 24px 22px; }
+      .cta-card { align-items: center; text-align: center; padding-top: 110px; }
+      .cta-card h2, .cta-card p { text-align: center; }
+      .floating-leaf { left: auto; right: 24px; top: 24px; width: 110px; height: 110px; }
+      .scroll-cue { bottom: 22px; font-size: 11px; gap: 8px; }
+      .scroll-cue__mouse { width: 24px; height: 38px; }
+      .mobile-sticky { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <div class="background-stack" aria-hidden="true">
+      <div class="bg-primary"></div>
+      <div class="bg-secondary"></div>
+    </div>
+
+    <section class="hero" aria-label="보꾸 첫 화면">
+      <div class="hero-inner">
+        <h1 class="logo-mark">beaucou</h1>
+        <div class="hero-actions">
+          <a class="btn btn-buy" href="https://smartstore.naver.com/beaucou" target="_blank" rel="noopener noreferrer">스마트스토어 구매</a>
+          <a class="btn btn-sub" href="https://www.instagram.com/beaucou_official/" target="_blank" rel="noopener noreferrer">Instagram 보기</a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue__mouse"></span>
+        <span>Scroll</span>
+        <span class="scroll-cue__arrow"></span>
+      </div>
+    </section>
+
+    <main>
+      <section class="section intro-grid" aria-label="브랜드 소개">
+        <article class="glass-card brand-card reveal" data-tilt>
+          <div class="leaf-corner">
+            <button class="leaf-button" type="button" aria-label="잎을 흔들어 비누 거품 떨어뜨리기">
+              <img class="leaf" src="images/leaf.png" alt="" onerror="this.outerHTML='<span class=&quot;leaf leaf-fallback&quot; aria-hidden=&quot;true&quot;></span>';" />
+            </button>
+            <div class="beam" aria-hidden="true"></div>
+            <div class="seed" aria-hidden="true">
+              <img src="images/leaf.png" alt="" onerror="this.outerHTML='<div class=&quot;seed-fallback&quot;></div>';" style="width:100%;height:100%;object-fit:contain;" />
+            </div>
+            <div class="bubble-drop" aria-hidden="true">
+              <img src="images/bubble.png" alt="" onerror="this.outerHTML='<div class=&quot;bubble-fallback&quot;></div>';" style="width:100%;height:100%;object-fit:contain;" />
+            </div>
+          </div>
+          <span class="eyebrow">Beaucou — Upcycled Beauty</span>
+          <p class="brand-small">beaucou</p>
+          <h2 class="tagline">Nurture you,<br />nurture earth.</h2>
+          <p class="lead">생태계를 위협하던 환삼덩굴이, 매일의 세안 한 번으로 다시 자연으로 돌아갑니다.<br />나를 가꾸는 일이 곧 지구를 가꾸는 일이 되도록.</p>
+        </article>
+
+        <div class="info-stack">
+          <article class="glass-card info-card reveal" data-tilt>
+            <span class="eyebrow">Polyphenol Care</span>
+            <h3>No Harm,<br />Just Polyphenol.</h3>
+            <p>경기도산림환경연구소가 입증한 환삼덩굴 폴리페놀로,<br />당김 없는 저자극 항산화 케어를 매일의 세안에 담았습니다.</p>
+          </article>
+
+          <article class="glass-card info-card reveal" data-tilt>
+            <span class="eyebrow">From Tancheon</span>
+            <h3>탄천에서<br />자란 가능성</h3>
+            <p>축구장 4만 5천 개 면적을 위협하는 환삼덩굴을 직접 정리해,<br />하천 생태계 복원과 제품 한 알을 한 번에 만듭니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section choose-section" aria-label="제품 선택">
+        <article class="glass-card choose-title reveal" data-tilt>
+          <h2>Choose your beaucou.</h2>
+          <p class="choose-copy">오늘 나에게 맞는 케어를 골라보세요. 폴리페놀 한 알이 피부와 자연을 동시에 챙깁니다.</p>
+        </article>
+
+        <div class="flavor-grid">
+          <article class="glass-card flavor-card cleansing" data-tilt>
+            <div class="flavor-image" data-file="cleansing-bar.jpg">
+              <img src="images/cleansing-bar.jpg" alt="보꾸 환삼덩굴 보습 세안바" onerror="this.parentElement.classList.remove('has-image'); this.style.display='none';" onload="this.parentElement.classList.add('has-image');" />
+            </div>
+            <div class="flavor-meta">
+              <div class="flavor-name">Cleansing Bar</div>
+              <h3>Soft, dewy, daily.</h3>
+              <p>당김 없이 촉촉한 데일리 클렌징. 풍성한 미세 거품과 폴리페놀 항산화 케어를 매일의 세안 한 번에. 자극도 0.00 비자극 인증.</p>
+              <span class="price">12,900원 · 90g</span>
+              <a class="flavor-buy" href="https://smartstore.naver.com/beaucou/products/13299787142" target="_blank" rel="noopener noreferrer">세안바 구매하기</a>
+            </div>
+          </article>
+
+          <article class="glass-card flavor-card shampoo-bar" data-tilt>
+            <div class="flavor-image" data-file="shampoo-bar.jpg">
+              <img src="images/shampoo-bar.jpg" alt="보꾸 환삼덩굴 두피케어 샴푸바" onerror="this.parentElement.classList.remove('has-image'); this.style.display='none';" onload="this.parentElement.classList.add('has-image');" />
+            </div>
+            <div class="flavor-meta">
+              <div class="flavor-name">Shampoo Bar</div>
+              <h3>Fresh, balanced,<br />scalp-first.</h3>
+              <p>녹차추출물·판테놀·호호바씨오일이 모든 두피에 가벼운 데일리 케어를. 세정 후에도 뻣뻣함 없는 촉촉한 마무리, 자극도 0.00 비자극 인증.</p>
+              <span class="price">12,900원 · 90g</span>
+              <a class="flavor-buy" href="https://smartstore.naver.com/beaucou/products/13299905559" target="_blank" rel="noopener noreferrer">샴푸바 구매하기</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section impact-section" aria-label="환경 임팩트">
+        <article class="glass-card impact-card reveal" data-tilt>
+          <div class="impact-eyebrow">Our Impact</div>
+          <h2>매일의 세안 한 번이,<br />탄천 생태계의 회복으로.</h2>
+          <div class="impact-stats">
+            <div class="impact-stat">
+              <strong>720만톤</strong>
+              <span>지금까지 보꾸가 기여한<br />누적 탄소 감축량</span>
+            </div>
+            <div class="impact-stat">
+              <strong>1,260㎠</strong>
+              <span>제품 한 알 사용 시<br />복원되는 생태계 면적</span>
+            </div>
+            <div class="impact-stat">
+              <strong>0.00</strong>
+              <span>한국피부과학연구원<br />인체 적용 비자극 인증</span>
+            </div>
+          </div>
+          <p class="impact-foot">보꾸를 쓰는 매일이 곧 탄천의 생태계를 회복시키는 행동이 됩니다.</p>
+        </article>
+      </section>
+
+      <section class="section cta-section" aria-label="구매 안내">
+        <article class="glass-card cta-card reveal" data-tilt>
+          <div class="floating-leaf" aria-hidden="true">
+            <img src="images/leaf.png" alt="" onerror="this.outerHTML='<div class=&quot;leaf-fallback&quot;></div>';" style="width:100%;height:100%;object-fit:contain;" />
+          </div>
+          <h2>오늘의 세안을<br />지구의 회복으로.</h2>
+          <p>보꾸 환삼덩굴 라인을 지금 만나보세요.</p>
+          <div class="cta-actions">
+            <a class="btn btn-buy" href="https://smartstore.naver.com/beaucou" target="_blank" rel="noopener noreferrer">스마트스토어 구매</a>
+            <a class="btn btn-sub" href="https://www.instagram.com/beaucou_official/" target="_blank" rel="noopener noreferrer">SNS 둘러보기</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <a class="mobile-sticky" href="https://smartstore.naver.com/beaucou" target="_blank" rel="noopener noreferrer">스마트스토어 구매</a>
+
+  <script>
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+    // 이미지가 실제로 있을 때만 has-image 클래스 부여 (없으면 라벨 폴백 노출)
+    document.querySelectorAll('.flavor-image img').forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        img.parentElement.classList.add('has-image');
+      }
+    });
+
+    // 사용자가 leaf.png / bubble.png 같은 이미지 파일을 넣었을 때 폴백 대신 사용하게 하려면
+    // 아래처럼 src를 동적으로 시도할 수 있음. 지금은 CSS 폴백으로 충분히 예쁘므로 생략.
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+
+    document.querySelectorAll('.reveal, .flavor-card').forEach((el, index) => {
+      el.style.transitionDelay = `${Math.min(index * 80, 280)}ms`;
+      revealObserver.observe(el);
+    });
+
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      const reset = () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '50%');
+      };
+
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const px = x / rect.width;
+        const py = y / rect.height;
+        const maxTilt = card.classList.contains('flavor-card') ? 7 : 4.5;
+        const rx = (0.5 - py) * maxTilt;
+        const ry = (px - 0.5) * maxTilt;
+
+        card.style.setProperty('--mx', `${px * 100}%`);
+        card.style.setProperty('--my', `${py * 100}%`);
+        card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      });
+
+      card.addEventListener('mouseleave', reset);
+      card.addEventListener('blur', reset);
+    });
+
+    const leafCorner = document.querySelector('.leaf-corner');
+    const leafButton = document.querySelector('.leaf-button');
+    if (leafCorner && leafButton) {
+      leafButton.addEventListener('click', () => {
+        leafCorner.classList.remove('is-dropping');
+        void leafCorner.offsetWidth;
+        leafCorner.classList.add('is-dropping');
+      });
+    }
+
+    const updateScrollEffects = () => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const viewportH = window.innerHeight;
+      document.documentElement.style.setProperty('--bg-y', `${scrollY * 0.42}px`);
+
+      const brandCard = document.querySelector('.brand-card');
+      if (brandCard) {
+        const rect = brandCard.getBoundingClientRect();
+        const progress = clamp((viewportH * 0.8 - rect.top) / (viewportH * 0.92), 0, 1);
+        const eased = progress * progress * (3 - 2 * progress);
+        const pull = eased * eased * (3 - 2 * eased);
+        brandCard.style.setProperty('--seed-y', `${-260 * pull}px`);
+        brandCard.style.setProperty('--seed-s', `${1 - 0.78 * pull}`);
+        brandCard.style.setProperty('--seed-r', `${320 * pull}deg`);
+        brandCard.style.setProperty('--seed-o', `${1 - pull}`);
+        brandCard.style.setProperty('--beam', `${0.16 + 0.28 * pull}`);
+      }
+
+      const ctaCard = document.querySelector('.cta-card');
+      if (ctaCard) {
+        const rect = ctaCard.getBoundingClientRect();
+        const progress = clamp((viewportH * 0.72 - rect.top) / (viewportH * 0.95), 0, 1);
+        const wave = Math.sin(progress * Math.PI * 2.2);
+        ctaCard.style.setProperty('--cta-leaf-x', `${-(wave * 64 + progress * 60)}px`);
+        ctaCard.style.setProperty('--cta-leaf-y', `${Math.cos(progress * Math.PI * 1.8) * 14}px`);
+        ctaCard.style.setProperty('--cta-leaf-r', `${10 - wave * 8}deg`);
+        ctaCard.style.setProperty('--cta-leaf-o', `${clamp(0.92 - progress * 0.6, 0.2, 0.92)}`);
+      }
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateScrollEffects();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateScrollEffects);
+    updateScrollEffects();
+  </script>
+</body>
+</html>
